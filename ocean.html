@@ -1,0 +1,818 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internationail Tours</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #05111a;
+        }
+        .top-bar {
+            background: #05111a;
+            padding: 12px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo-text {
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .logo-text span {
+            color: #c5a367;
+        }
+        .messages-icon {
+            position: relative;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .messages-icon:hover {
+            background: rgba(255,255,255,0.2);
+            transform: scale(1.05);
+        }
+        .messages-icon svg {
+            width: 22px;
+            height: 22px;
+            fill: white;
+        }
+        .counter-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            background:#c5a367;
+            color: white;
+            font-size: 11px;
+            font-weight: 700;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #1a1a2e;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+        .counter-badge.bump {
+            animation: bump 0.3s ease;
+        }
+        @keyframes bump {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.4); }
+            100% { transform: scale(1); }
+        }
+        .cards-container {
+            max-width: 1400px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            border-radius: 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            height: 420px;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;            border-radius: 0;
+            transition: transform 0.6s ease;
+        }
+        .card:hover .card-image {
+            transform: scale(1.08);
+        }
+        .card-overlay-dark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.05) 40%, rgba(0,0,0,0.6) 100%);
+            transition: background 0.3s ease;
+        }
+        .card:hover .card-overlay-dark {
+            background: linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.7) 100%);
+        }
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 25px;
+            z-index: 2;
+        }
+        .card-country-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 5px;
+            line-height: 1;
+        }
+        .card-tagline {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: rgba(255,255,255,0.85);
+            margin-bottom: 18px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+            line-height: 1.5;       
+        }
+        .card-details-btn {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 25px;
+            background: #c5a367;
+            color: white;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .card-visa-type {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: #c5a367;
+            color: white;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            z-index: 3;
+            backdrop-filter: blur(4px);
+        }
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease;
+        }
+        .overlay.active {
+            display: flex;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        .overlay-content {
+            position: relative;
+            width: 90%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow: hidden;
+            border-radius: 0;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        .overlay-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;        }
+        .overlay-info {
+            position: relative;
+            padding: 25px;
+            background: white;
+        }
+        .overlay-country {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+        .overlay-tagline {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .overlay-date-section {
+            margin-bottom: 15px;
+        }
+        .overlay-date-section label {
+            display: block;
+            font-size: 13px;
+            color: #888;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+        .overlay-date-section input[type="date"] {
+            width: 100%;
+            padding: 10px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+            font-family: 'Cairo', sans-serif;
+            color: #333;
+            transition: border-color 0.3s;
+            direction: ltr;
+        }
+        .overlay-date-section input[type="date"]:focus {
+            outline: none;
+            border-color: #00b4d8;        }
+        .overlay-add-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #00b4d8, #0077b6);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            letter-spacing: 0.5px;
+        }
+        .overlay-add-btn:hover {
+            background: linear-gradient(135deg, #0096c7, #023e8a);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 119, 182, 0.4);
+        }
+        .overlay-close-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 38px;
+            height: 38px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(4px);
+        }
+        .overlay-close-btn:hover {
+            background: rgba(0,0,0,0.8);
+            transform: rotate(90deg);
+        }
+        .overlay-text-overlay {
+            position: absolute;            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+        .overlay-text-overlay .overlay-country {
+            color: white;
+            font-size: 42px;
+        }
+        .overlay-text-overlay .overlay-tagline {
+            color: rgba(255,255,255,0.85);
+        }
+        /* ===== MESSAGES SIDEBAR ===== */
+        .messages-sidebar {
+            position: fixed;
+            top: 0;
+            left: -420px;
+            width: 400px;
+            height: 100%;
+            background: white;
+            z-index: 2000;
+            box-shadow: 5px 0 30px rgba(0,0,0,0.2);
+            transition: left 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+        }
+        .messages-sidebar.active {
+            left: 0;
+        }
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1999;
+            backdrop-filter: blur(4px);
+        }
+        .sidebar-overlay.active {
+            display: block;
+        }
+        .sidebar-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .sidebar-header h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+        }
+        .sidebar-close-btn {
+            width: 36px;
+            height: 36px;
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 18px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        .sidebar-close-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .sidebar-trips-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+        }
+        .sidebar-empty {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+        .sidebar-empty svg {
+            width: 80px;
+            height: 80px;
+            fill: #ddd;margin-bottom: 15px;
+        }
+        .sidebar-empty p {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .sidebar-empty small {
+            font-size: 13px;
+            color: #bbb;
+        }
+        .trip-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+        .trip-item:hover {
+            background: #f0f4f8;
+            border-color: #00b4d8;
+        }
+        .trip-item-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+        .trip-item-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .trip-item-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            font-family: 'Poppins', sans-serif;
+        }
+        .trip-item-date {
+            font-size: 12px;
+            color: #888;
+            margin-top: 2px;
+        }
+        .trip-item-delete {
+            width: 32px;
+            height: 32px;
+            background: #fee2e2;
+            color: #ef4444;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+        .trip-item-delete:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+        .sidebar-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            background: #fafafa;
+        }
+        .sidebar-footer-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;        }
+        .sidebar-footer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
+        }
+        .sidebar-footer-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .sidebar-count {
+            text-align: center;
+            padding: 10px;
+            font-size: 13px;
+            color: #888;
+            border-bottom: 1px solid #eee;
+        }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #1a1a2e;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            z-index: 3000;
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            font-family: 'Cairo', sans-serif;
+        }
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+                padding: 0 15px;
+                gap: 15px;            }
+            .top-bar {
+                padding: 12px 20px;
+            }
+            .card {
+                height: 350px;
+            }
+            .card-country-name {
+                font-size: 36px;
+            }
+            .messages-sidebar {
+                width: 100%;
+                left: -110%;
+            }
+            .overlay-content {
+                width: 95%;
+            }
+            .overlay-image {
+                height: 250px;
+            }
+            .overlay-text-overlay .overlay-country {
+                font-size: 30px;
+            }
+        }
+        @media (max-width: 480px) {
+            .card {
+                height: 300px;
+            }
+            .card-country-name {
+                font-size: 30px;
+            }
+        }
+        .sidebar-trips-list::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar-trips-list::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        .sidebar-trips-list::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 3px;
+        }
+        .sidebar-trips-list::-webkit-scrollbar-thumb:hover {
+            background: #aaa;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <div class="logo-section">
+            <div class="logo-text">TOURS<span>CLARIDGE</span></div>
+        </div>
+        <div class="messages-icon" id="messagesIcon" onclick="toggleSidebar()">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            <div class="counter-badge" id="counterBadge">0</div>
+        </div>
+    </div>
+    <div class="cards-container" id="cardsContainer"></div>
+    <div class="overlay" id="overlay">
+        <div class="overlay-content">
+            <button class="overlay-close-btn" onclick="closeOverlay()">✕</button>
+            <div style="position:relative;">
+                <img class="overlay-image" id="overlayImage" src="" alt="">
+                <div class="overlay-text-overlay">
+                    <div class="overlay-country" id="overlayCountry"></div>
+                    <div class="overlay-tagline" id="overlayTagline"></div>
+                </div>
+            </div>
+            <div class="overlay-info">
+                <div class="overlay-date-section">
+                    <label>TOUR HISTORY</label>
+                    <input type="date" id="tripDate">
+                </div>
+                <button class="overlay-add-btn" id="overlayAddBtn" onclick="addToTrip()">
+                    ADD TO YOUR TOURS
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+    <div class="messages-sidebar" id="messagesSidebar">
+        <div class="sidebar-header">
+            <h3>MY TOURS</h3>
+            <button class="sidebar-close-btn" onclick="toggleSidebar()">✕</button>
+        </div>
+        <div class="sidebar-count" id="sidebarCount">NO FOUND TOURS</div>
+        <div class="sidebar-trips-list" id="sidebarTripsList">
+            <div class="sidebar-empty" id="sidebarEmpty">
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+                <p>CHOOSE TOURS NOW</p>
+            </div>
+        </div>
+        <div class="sidebar-footer">
+            <button class="sidebar-footer-btn" id="sidebarFooterBtn" onclick="continueWithEmail()" disabled>
+                CONTAINU WITH EMAIL
+            </button>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script>
+        const cardsData = [
+            {
+                country: "Pacific Ocean",
+                tagline: "IN 7 DAY WE WILL EXPLOER IT",
+                visa: "Tourist / Business Visa",
+                image: "imags/Pacific Ocean.jpg",
+            },
+            {
+                country: "Arctic Ocean",
+                tagline: "IN 7 DAY WE WILL EXPLOER IT",
+                visa: "Tourist / Business Visa",
+                image: "imags/Arctic Ocean.jpg",
+            },
+            {
+                country: "Southern Ocean",
+                tagline: "IN 7 DAY WE WILL EXPLOER IT",
+                visa: "Tourist / Business Visa",
+                image: "imags/Southern Ocean.jpg",
+            },
+            {
+                country: "Indian Ocean",
+                tagline: "IN 7 DAY WE WILL EXPLOER IT",
+                visa: "Tourist / Business Visa",
+                image: "imags/Indian Ocean.jpg",
+            },
+            {
+                country: "Atlantic Ocean",
+                tagline: "IN 7 DAY WE WILL EXPLOER IT",
+                visa: "Tourist / Business Visa",
+                image: "imags/Atlantic Ocean.jpg",
+            },
+        ];
+        let myTrips = [];
+        let currentCardIndex = null;
+        function renderCards() {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = cardsData.map((card, index) => `
+                <div class="card" onclick="openOverlay(${index})">
+                    <div class="card-visa-type">${card.visa}</div>
+                    <div class="card-emi-badge">${card.emi}</div>
+                    <img class="card-image" src="${card.image}" alt="${card.country}" loading="lazy">
+                    <div class="card-overlay-dark"></div>
+                    <div class="card-content">
+                        <div class="card-country-name">${card.country}</div>
+                        <div class="card-tagline">${card.tagline}</div>
+                    </div>
+                    <button class="card-details-btn" onclick="event.stopPropagation(); openOverlay(${index})">
+                        DETAILS TOUR
+                    </button>
+                </div>
+            `).join('');
+        }
+        function openOverlay(index) {
+            currentCardIndex = index;
+            const card = cardsData[index];
+            document.getElementById('overlayImage').src = card.image;
+            document.getElementById('overlayCountry').textContent = card.country;
+            document.getElementById('overlayTagline').textContent = card.tagline;
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            document.getElementById('tripDate').value = tomorrow.toISOString().split('T')[0];
+            document.getElementById('overlay').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeOverlay() {
+            document.getElementById('overlay').classList.remove('active');
+            document.body.style.overflow = '';            currentCardIndex = null;
+        }
+        function addToTrip() {
+            if (currentCardIndex === null) return;
+            const card = cardsData[currentCardIndex];
+            const date = document.getElementById('tripDate').value;
+            if (!date) {
+                showToast('CHOOSE THE DATE');
+                return;
+            }
+            const tripExists = myTrips.find(t => t.country === card.country && t.date === date);
+            if (tripExists) {
+                showToast('IT WAS ADDED');
+                return;
+            }
+            myTrips.push({
+                country: card.country,
+                tagline: card.tagline,
+                image: card.image,
+                date: date,
+                visa: card.visa,
+                color: card.color
+            });
+            updateCounter();
+            renderTripsList();
+            closeOverlay();
+            showToast(` ${card.country}  ADDED `);
+        }
+        function updateCounter() {
+            const badge = document.getElementById('counterBadge');
+            badge.textContent = myTrips.length;
+            badge.classList.remove('bump');
+            void badge.offsetWidth;
+            badge.classList.add('bump');
+        }
+        function toggleSidebar() {
+            const sidebar = document.getElementById('messagesSidebar');
+            const overlay = document.getElementById('sidebarOverlay');
+            sidebar.classList.toggle('active');            overlay.classList.toggle('active');
+            if (sidebar.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+        function renderTripsList() {
+            const list = document.getElementById('sidebarTripsList');
+            const empty = document.getElementById('sidebarEmpty');
+            const count = document.getElementById('sidebarCount');
+            const btn = document.getElementById('sidebarFooterBtn');
+            if (myTrips.length === 0) {
+                list.innerHTML = '';
+                list.appendChild(createEmptyState());
+                count.textContent = '';
+                btn.disabled = true;
+                return;
+            }
+            btn.disabled = false;
+            count.textContent = `${myTrips.length}  TOUR`;
+            list.innerHTML = myTrips.map((trip, index) => `
+                <div class="trip-item">
+                    <img class="trip-item-img" src="${trip.image}" alt="${trip.country}">
+                    <div class="trip-item-info">
+                        <div class="trip-item-name">${trip.country}</div>
+                        <div class="trip-item-date"> ${formatDate(trip.date)}</div>
+                    </div>
+                    <button class="trip-item-delete" onclick="deleteTrip(${index})" title="delate">
+                        &times;
+                    </button>
+                </div>
+            `).join('');
+        }
+        function createEmptyState() {
+            const div = document.createElement('div');
+            div.className = 'sidebar-empty';
+            div.id = 'sidebarEmpty';
+            div.innerHTML = `
+                <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+            `;            return div;
+        }
+        function deleteTrip(index) {
+            const trip = myTrips[index];
+            myTrips.splice(index, 1);
+            updateCounter();
+            renderTripsList();
+            showToast(`${trip.country}  delate`);
+        }
+        function continueWithEmail() {
+            if (myTrips.length === 0) return;
+            const tripNames = myTrips.map(t => t.country).join('، ');
+            showToast(`${myTrips.length} sending delates with your email`);
+            setTimeout(() => {
+                alert(` sending delates with your email \n\n${tripNames}\n\n numder of tours : ${myTrips.length}`);
+            }, 1000);
+        }
+        function formatDate(dateStr) {
+            const date = new Date(dateStr);
+            const options = { year: 'numeric', month: 'long', day: 'numeric' };
+            return date.toLocaleDateString('EG');
+        }
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+        document.getElementById('overlay').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeOverlay();
+            }
+        });
+        document.addEventListener('keydown', function(e) {            if (e.key === 'Escape') {
+                closeOverlay();
+                const sidebar = document.getElementById('messagesSidebar');
+                if (sidebar.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            }
+        });
+        renderCards();
+    </script>
+</body>
+</html>
